@@ -19,7 +19,15 @@ Built with **Next.js (App Router)**, **React**, **Three.js (React Three Fiber)**
 ### Experience & Projects
 - **Experience** (`ExperienceNew.tsx`): ticket-style cards (`ExperienceTicket`).
 - **Projects** (`Projects.tsx`): ticket-based project cards with a dedicated `/projects` page.
+- **Blog** (`Blog.tsx` + `src/components/blog/BlogTicket.tsx`): ticket-style article cards linking out to published posts, with a dedicated `/blog` page listing all posts.
 - **GitHub integration** (`src/app/api/github/route.ts`): fetches repo data via the GitHub API.
+
+### Admin Dashboard (`/admin`)
+- Reachable only by typing `/admin` — there is **no link or button** anywhere in the public portfolio.
+- Password-protected with an httpOnly, signed session cookie (8-hour expiry).
+- Edit **projects**, **experience**, **open-source contributions** and **blog posts**: add, edit, delete, and reorder.
+- Changes persist to `content/content.json` and are picked up by the public sections on the next load.
+- **Reset all** restores the original content from `src/lib/data.ts`.
 
 ### Skills (`src/sections/Skills.tsx`)
 - Skill groups rendered from `src/lib/technology.ts` with icon tags.
@@ -58,22 +66,34 @@ Built with **Next.js (App Router)**, **React**, **Three.js (React Three Fiber)**
 ```text
 src/
 ├── app/                    # App Router pages & API routes
+│   ├── admin/              # Admin dashboard page (/admin)
+│   ├── api/admin/          # Admin auth + content mutation endpoints
 │   ├── api/contact/        # Nodemailer contact form endpoint
 │   ├── api/github/         # GitHub repos endpoint
+│   ├── api/portfolio/      # Public read-only content endpoints
+│   ├── blog/               # Blog page (all posts)
 │   └── projects/           # Projects page
 ├── components/
 │   ├── 3-D/                # React Three Fiber canvas scene
 │   ├── IPad/               # iPad resume viewer + resume data/types
 │   ├── Social_Contact/     # iPhone / Macbook social widgets
 │   ├── Whiteboard/         # About-section whiteboard components
+│   ├── admin/              # Admin gate, dashboard & collection editor
+│   ├── blog/               # Blog ticket card
 │   ├── projects/           # Experience & project ticket cards
 │   └── ui/                 # NavBar, Doodles, Tags, Loader, etc.
 ├── sections/               # Page sections (Landing, About, Skills,
-│                           # Experience, Projects, Resume, Contact, Footer)
+│                           # Experience, Projects, Blog, Resume, Contact, Footer)
 ├── context/                # LoadingContext
+├── hooks/                  # usePortfolioContent — client-side content fetching
 ├── lib/                    # Data, colors, fonts, icons, utils
+│   ├── admin/              # Password + session handling
+│   └── content/            # Content store (DAL), seed data, tech helpers
 └── types/                  # Shared TypeScript types
+content/
+└── content.json            # Admin-editable content store (runtime, gitignored)
 public/
+├── blog/     # Blog cover images
 ├── images/  doodles/  icons/  models/  projects/  resume/  skills/
 ```
 
@@ -102,7 +122,21 @@ public/
    EMAIL_USER=your-email@gmail.com
    EMAIL_PASS=your-gmail-app-password
    GITHUB_TOKEN=your-github-personal-access-token   # optional, raises API rate limits
+
+   # Admin dashboard
+   ADMIN_PASSWORD=your-admin-password               # defaults to Kishan@Admin2026
+   ADMIN_SESSION_SECRET=some-random-long-string      # optional, signs the session cookie
    ```
+
+   > **Admin password.** The default is `Kishan@Admin2026` — mid-strength and easy to
+   > type, but you should set `ADMIN_PASSWORD` before deploying. The password can be
+   > changed at runtime without a rebuild; the dashboard's "Password" button shows
+   > the current one.
+
+   > **Storage.** Admin edits are written to `content/content.json`. This needs a
+   > writable, persistent filesystem. On a serverless host with a read-only
+   > filesystem, mount a volume at `./content` or the edit endpoint will return a
+   > `503` with an explanatory message.
 
 4. **Run the development server**:
 

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { House, User, PencilRuler, FileText, Mail } from "lucide-react";
+import { House, User, PencilRuler, FileText, Mail, Newspaper } from "lucide-react";
 
 const items = [
   {
@@ -29,6 +29,14 @@ const items = [
     icon: PencilRuler,
     color: "#F4E0CC",
     rotation: -2,
+  },
+  {
+    id: "blog",
+    href: "/#blog",
+    label: "Blog",
+    icon: Newspaper,
+    color: "#E9D3BB",
+    rotation: 4,
   },
   {
     id: "resume",
@@ -113,7 +121,7 @@ export default function MobileNavbar() {
       onPointerLeave={handlePointerEnd}
       className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 md:hidden"
     >
-      <div className="relative flex items-center justify-between overflow-visible rounded-[24px] border-2 border-[#5b5248] bg-[#262626] px-4 py-2.5 shadow-[0_10px_25px_rgba(0,0,0,0.45)]">
+      <div className="relative flex items-center justify-between gap-0.5 overflow-visible rounded-[24px] border-2 border-[#5b5248] bg-[#262626] px-2 py-2.5 shadow-[0_10px_25px_rgba(0,0,0,0.45)] sm:px-4">
         {/* Background Texture Effect */}
         <div
           className="pointer-events-none absolute inset-0 rounded-[24px] opacity-[0.06]"
@@ -165,7 +173,7 @@ export default function MobileNavbar() {
                   style={{
                     background: item.color,
                   }}
-                  className={`flex h-12 w-11 items-center justify-center rounded-t-[12px] rounded-br-[6px] rounded-bl-[10px] border-[2.5px] border-[#6D6358] shadow-[1px_2px_0px_#5A5147] transition-all sm:h-14 sm:w-12 ${
+                  className={`flex h-12 w-9 items-center justify-center rounded-t-[12px] rounded-br-[6px] rounded-bl-[10px] border-[2.5px] border-[#6D6358] shadow-[1px_2px_0px_#5A5147] transition-all sm:h-14 sm:w-12 ${
                     isActive ? "opacity-100 shadow-xl" : "opacity-75"
                   }`}
                 >
@@ -173,7 +181,7 @@ export default function MobileNavbar() {
                     <div className="absolute -top-1 left-1/2 h-2 w-5 -translate-x-1/2 rotate-[-8deg] rounded-sm border border-[#e0c78d] bg-[#F8E8B8]/70" />
                   )}
                   <Icon
-                    size={20}
+                    size={19}
                     strokeWidth={2.4}
                     className="text-[#2C2C2C] sm:size-[22px]"
                   />
