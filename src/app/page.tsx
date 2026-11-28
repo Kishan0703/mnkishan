@@ -11,6 +11,7 @@ const Projects = dynamic(() => import("@/sections/Projects"), { ssr: false });
 const ExperienceNew = dynamic(() => import("@/sections/ExperienceNew"), {
   ssr: false,
 });
+const Blog = dynamic(() => import("@/sections/Blog"), { ssr: false });
 const Resume = dynamic(() => import("@/sections/Resume"), { ssr: false });
 const Contact = dynamic(() => import("@/sections/Contact"), { ssr: false });
 const Footer = dynamic(() => import("@/sections/Footer"), { ssr: true });
@@ -34,6 +35,7 @@ export default function Home() {
         <Skills />
         <ExperienceNew />
         <Projects />
+        <Blog />
         <Resume />
         <Contact />
         <Footer />

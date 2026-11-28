@@ -5,8 +5,11 @@ import SectionHeader from "@/components/ui/SectionHeading";
 import React from "react";
 import { motion } from "framer-motion";
 import Doodle from "@/components/ui/Doodle";
-import { experiences, openSourceContributions } from "@/lib/data";
-import { OpenSourceContribution, Project } from "@/types/types";
+import { OpenSourceContribution, Project, Experience } from "@/types/types";
+import {
+  useContributions,
+  useExperiences,
+} from "@/hooks/usePortfolioContent";
 
 const cardMotion = {
   initial: { opacity: 0, y: 42, scale: 0.98 },
@@ -20,7 +23,7 @@ const cardMotion = {
 };
 
 function experienceToProject(
-  exp: (typeof experiences)[number],
+  exp: Experience,
   index: number
 ): Project {
   return {
@@ -53,6 +56,9 @@ function openSourceToProject(
 }
 
 export default function ExperienceNew() {
+  const { items: experiences } = useExperiences();
+  const { items: openSourceContributions } = useContributions();
+
   const visibleExperiences = experiences.filter(
     (exp) => exp.company !== "Bitwise Learn"
   );

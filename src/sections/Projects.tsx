@@ -5,10 +5,12 @@ import SectionHeader from "@/components/ui/SectionHeading";
 import React from "react";
 import { motion } from "framer-motion";
 import Doodle from "@/components/ui/Doodle";
-import { projects } from "@/lib/data";
 import Link from "next/link";
+import { useProjects } from "@/hooks/usePortfolioContent";
 
 export default function Projects() {
+  const { items: projects } = useProjects();
+
   return (
     <section className="bg-bg-tertiary relative z-10 flex w-full flex-col px-4 py-8 sm:px-8 md:py-14 lg:py-16">
       <Doodle

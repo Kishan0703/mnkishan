@@ -8,9 +8,11 @@ import Navbar from "@/components/ui/NavBar";
 import MobileNavbar from "@/components/ui/MobileNavbar";
 import SectionHeader from "@/components/ui/SectionHeading";
 import Footer from "@/sections/Footer";
-import { projects } from "@/lib/data";
+import { useProjects } from "@/hooks/usePortfolioContent";
 
 export default function ProjectsPage() {
+  const { items: projects } = useProjects();
+
   return (
     <main className="font-bree bg-bg-tertiary min-h-screen w-full overflow-x-hidden">
       <div className="block md:hidden">

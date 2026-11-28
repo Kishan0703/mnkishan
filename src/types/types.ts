@@ -84,6 +84,28 @@ export interface OpenSourceContribution {
   github?: string;
 }
 
+export interface BlogPost {
+  id: number;
+  title: string;
+  tagline?: string;
+  /** Short summary shown on the blog card. */
+  summary: string;
+  /** Link to the original published article. */
+  url: string;
+  /** Cover image (local path under /public or absolute URL). */
+  coverImage: string;
+  /** Publication date, e.g. "Nov 18, 2026". */
+  publishedAt: string;
+  tags: string[];
+  readingTime?: string;
+  achievements: string[];
+}
+
+/** Technology identified by name only — safe to serialise to JSON. */
+export interface TechRef {
+  name: string;
+}
+
 export interface Ability {
   title: string;
   subtitle: string;
