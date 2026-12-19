@@ -6,6 +6,7 @@ import GoalCard from "./GoalCard";
 import CoreAbilities from "./CoreAbilities";
 import AvatarCard from "./AvatarCard";
 import StatsCard from "./StatsCard";
+import SessionsCard from "./SessionsCard";
 import MobileAboutCarousel from "./MobileAboutCarousel";
 
 const Whiteboard = memo(function Whiteboard() {
@@ -48,6 +49,7 @@ const Whiteboard = memo(function Whiteboard() {
             <div className="hidden lg:block">
               <CoreAbilities />
             </div>
+            <SessionsCard />
           </div>
 
           {/* Right Column */}

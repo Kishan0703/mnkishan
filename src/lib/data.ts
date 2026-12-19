@@ -117,6 +117,52 @@ export const SKILL_DATA: SkillEntry[] = [
 export const projects: Project[] = [
   {
     id: 1,
+    title: "SendNotes",
+    tagline: "Notes platform running entirely on AWS",
+    description:
+      "Notes-sharing web platform that runs entirely on AWS — hosting, file storage and database included — built and operated end to end, and now used by 1,500+ people in production.",
+    image: "/projects/placeholder.png",
+    technologies: [Tech.AWS, Tech.NextJs, Tech.TypeScript, Tech.Tailwind],
+    demo: "https://www.sendnotes.me/",
+    achievements: [
+      "Shipped sendnotes.me end to end — interface, APIs, storage and deployment — with the entire stack hosted on AWS instead of leaning on a managed app platform.",
+      "Grew it to 1,500+ users and kept it running on real traffic, fixing what production actually broke instead of stopping at a demo.",
+      "Own the operational side directly: hosting, file storage, database and the release flow that gets fixes live.",
+    ],
+  },
+  {
+    id: 2,
+    title: "Voice Studio",
+    tagline: "Workspace for inbound and outbound voice agents",
+    description:
+      "Strict-TypeScript Next.js workspace for operating inbound and outbound voice agents: Vobiz telephony with signed callbacks, a bidirectional WSS media bridge, Deepgram realtime transcription, Groq replies and Rumik speech, with live per-call traces and per-turn latency.",
+    image: "/projects/placeholder.png",
+    technologies: [Tech.NextJs, Tech.TypeScript, Tech.Node, Tech.RestAPI],
+    github: "https://github.com/Kishan0703/voice_studio",
+    achievements: [
+      "Built a reconnecting server-sent event stream so every open dashboard updates live on agents, calls, metrics and pipeline records without polling.",
+      "Wired the Vobiz telephony boundary with HMAC-SHA256 V2/V3 signed callbacks and idempotent call ingestion, so replayed callbacks never double-count a call.",
+      "Measured per-turn STT, LLM, TTS and total latency from real provider calls, with a per-call trace of stream state, detected speech, endpoint reason, transcripts and failures.",
+      "Encrypted saved Vobiz, Deepgram and Rumik credentials with AES-256-GCM so secrets are never returned by the API, and kept live outbound dialing locked until required callbacks and an explicit flag are set.",
+    ],
+  },
+  {
+    id: 3,
+    title: "Unlearn-LLM",
+    tagline: "Approximate LLM unlearning",
+    description:
+      "Implementation of an approximate LLM unlearning pipeline exploring targeted knowledge removal through reinforce, translate, relabel, and unlearn stages with GPU and CPU-friendly paths.",
+    image: "/projects/placeholder.png",
+    technologies: [Tech.Python, Tech.PyTorch, Tech.HuggingFace, Tech.Jupyter],
+    github: "https://github.com/Kishan0703/unlearn-llm",
+    achievements: [
+      "Implemented the unlearning flow based on the Who's Harry Potter approach.",
+      "Built reinforcement, anchor extraction, generic-label generation and unlearning stages.",
+      "Supported GPU and CPU-friendly paths for experimentation.",
+    ],
+  },
+  {
+    id: 4,
     title: "ChessCoach",
     tagline: "Local-first desktop and web chess coach",
     description:
@@ -138,22 +184,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 2,
-    title: "Unlearn-LLM",
-    tagline: "Approximate LLM unlearning",
-    description:
-      "Implementation of an approximate LLM unlearning pipeline exploring targeted knowledge removal through reinforce, translate, relabel, and unlearn stages with GPU and CPU-friendly paths.",
-    image: "/projects/placeholder.png",
-    technologies: [Tech.Python, Tech.PyTorch, Tech.HuggingFace, Tech.Jupyter],
-    github: "https://github.com/Kishan0703/unlearn-llm",
-    achievements: [
-      "Implemented the unlearning flow based on the Who's Harry Potter approach.",
-      "Built reinforcement, anchor extraction, generic-label generation and unlearning stages.",
-      "Supported GPU and CPU-friendly paths for experimentation.",
-    ],
-  },
-  {
-    id: 3,
+    id: 5,
     title: "UPI Risk Sentinel",
     tagline: "Fraud detection and risk intelligence",
     description:
@@ -174,7 +205,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 4,
+    id: 6,
     title: "Aadhaar Demographics Analysis",
     tagline: "UIDAI enrollment analytics",
     description:
@@ -197,7 +228,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 5,
+    id: 7,
     title: "Vectorless RAG",
     tagline: "Tree-based document Q&A",
     description:
@@ -218,7 +249,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 6,
+    id: 8,
     title: "Smart AI API Mocking Tool",
     tagline: "Natural-language API mock generator",
     description:
@@ -233,7 +264,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 7,
+    id: 9,
     title: "Cardiac Risk AI",
     tagline: "Explainable cardiac risk prediction",
     description:
@@ -254,7 +285,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 8,
+    id: 10,
     title: "DriverPulse",
     tagline: "Namma Yatri ward-level insights",
     description:
@@ -276,7 +307,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 9,
+    id: 11,
     title: "Stellar Bounty Board",
     tagline: "Open-source bounty payments on Stellar",
     description:
@@ -427,7 +458,7 @@ export const aboutData: AboutData = {
   ],
 
   stats: {
-    projects: 9,
+    projects: 11,
     githubContributions: 0,
   },
 };

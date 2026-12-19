@@ -291,4 +291,9 @@ export const Tech = {
     icon: Icons.Eve,
     color: "#A78BFA",
   },
+  AWS: {
+    name: "AWS",
+    icon: Icons.AWS,
+    color: "#FF9900",
+  },
 } as const;

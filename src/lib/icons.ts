@@ -53,6 +53,7 @@ import {
   Scale,
   Plane,
   Bot,
+  Cloud,
 } from "lucide-react";
 
 export const Icons = {
@@ -102,6 +103,8 @@ export const Icons = {
   Gluetun: Shield,
 
   RestAPI: Waypoints,
+
+  AWS: Cloud,
 
   DBMS: Database,
   DSA: BrainCircuit,
