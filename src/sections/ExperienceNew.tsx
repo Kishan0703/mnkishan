@@ -59,10 +59,6 @@ export default function ExperienceNew() {
   const { items: experiences } = useExperiences();
   const { items: openSourceContributions } = useContributions();
 
-  const visibleExperiences = experiences.filter(
-    (exp) => exp.company !== "Bitwise Learn"
-  );
-
   return (
     <section
       id="experience"
@@ -131,7 +127,7 @@ export default function ExperienceNew() {
       </motion.div>
 
       <div className="relative z-20 mx-auto flex w-full max-w-md flex-col gap-6 sm:max-w-xl md:max-w-4xl md:gap-7 lg:max-w-5xl">
-        {visibleExperiences.map((experience, index) => (
+        {experiences.map((experience, index) => (
           <motion.div
             key={`${experience.company}-${experience.role}-${index}`}
             {...cardMotion}
