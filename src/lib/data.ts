@@ -328,7 +328,7 @@ export const experiences: Experience[] = [
     company: "Fintrix",
     role: "Software Engineering Intern",
     logo: "/company/Fintrix.png",
-    from: "2026",
+    from: "Sep 2026",
     to: "Present",
     location: "Remote",
     description: [
@@ -347,14 +347,13 @@ export const experiences: Experience[] = [
     company: "Earthling Aid Tech",
     role: "Software Engineering Intern",
     logo: "/company/Earthling_aid_tech.png",
-    from: "Jul 2025",
-    to: "Nov 2025",
+    from: "May 2025",
+    to: "Aug 2025",
     location: "Bengaluru, India",
     description: [
       "Built the student-side flow for PrintnFlow, the campus self-service printing kiosk: QR handoff, PDF upload, page-count pricing preview and UPI payment status polling, so a document goes from phone to printer in about a minute with no counter staff involved.",
       "Shipped exam-taking screens for Prepzer0, the AI examination and placement-testing platform — question navigation, autosave on answer change and submission handling — used in live sessions at SVIT and East Horizon School.",
-      "Developed REST APIs in Node.js and Express backed by MongoDB and PostgreSQL for candidate records, exam scheduling and result reporting consumed by the admin dashboard.",
-      "Turned static college module slides into interactive Twiddle Labs scenes students can drag, type into and test, and containerised the services with Docker so staging deploys stayed repeatable.",
+      "Developed REST APIs in Node.js and Express backed by MongoDB and PostgreSQL for candidate records, exam scheduling and result reporting, and containerised the services with Docker so staging deploys stayed repeatable.",
     ],
     technologies: [
       Tech.React,
